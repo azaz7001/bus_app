@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Central Bus Stop",
+    "description": "Main city bus terminal",
+    "lat": 12.9716,
+    "lng": 77.5946
+  },
+  {
+    "id": 2,
+    "name": "Airport Stop",
+    "description": "Stop near airport",
+    "lat": 13.1986,
+    "lng": 77.7066
+  }
+]

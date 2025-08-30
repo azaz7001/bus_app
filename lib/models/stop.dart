@@ -1,25 +1,22 @@
 class Stop {
-  final int id;
   final String name;
-  final String description;
   final double lat;
   final double lng;
+  final int timeDiff;
 
   Stop({
-    required this.id,
     required this.name,
-    required this.description,
     required this.lat,
     required this.lng,
+    required this.timeDiff,
   });
 
   factory Stop.fromJson(Map<String, dynamic> json) {
     return Stop(
-      id: json['id'],
-      name: json['name'],
-      description: json['description'],
-      lat: json['lat'].toDouble(),
-      lng: json['lng'].toDouble(),
+      name: json['stopname'],
+      lat: (json['latitude'] as num).toDouble(),
+      lng: (json['longitude'] as num).toDouble(),
+      timeDiff: (json['timedifference'] as num).toInt(),
     );
   }
 }

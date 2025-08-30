@@ -1,6 +1,6 @@
-import 'package:evide_assignment/screens/screens%20stops_list_screen.dart';
+import 'package:evide_assignment/screens/screens%20stops_list_screen.dart'
+    show StopsListScreen;
 import 'package:flutter/material.dart';
-//import 'screens/stops_list_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,10 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Evide Bus Stops',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const StopsListScreen(),
     );
   }

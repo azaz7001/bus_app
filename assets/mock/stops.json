@@ -1,16 +1,20 @@
 [
   {
-    "id": 1,
-    "name": "Central Bus Stop",
-    "description": "Main city bus terminal",
-    "lat": 12.9716,
-    "lng": 77.5946
+    "stopname": "tirur bus stand",
+    "latitude": 10.918188,
+    "longitude": 75.9248477,
+    "timedifference": 5
   },
   {
-    "id": 2,
-    "name": "Airport Stop",
-    "description": "Stop near airport",
-    "lat": 13.1986,
-    "lng": 77.7066
+    "stopname": "Thazhepalam",
+    "latitude": 10.9123488,
+    "longitude": 75.9192942,
+    "timedifference": 5
+  },
+  {
+    "stopname": "Pongottukulam",
+    "latitude": 10.9083502,
+    "longitude": 75.9204388,
+    "timedifference": 4
   }
 ]

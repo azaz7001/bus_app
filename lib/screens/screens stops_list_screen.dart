@@ -15,7 +15,7 @@ class StopsListScreen extends StatefulWidget {
 class _StopsListScreenState extends State<StopsListScreen> {
   List<Stop> stops = [];
   List<Stop> filteredStops = [];
-  Set<int> favoriteIds = {};
+  Set<String> favoriteNames = {};
 
   @override
   void initState() {
@@ -25,9 +25,8 @@ class _StopsListScreenState extends State<StopsListScreen> {
   }
 
   Future<void> loadStops() async {
-    final String response = await rootBundle.loadString(
-      'assets/mock/stops.json',
-    );
+    final String response =
+        await rootBundle.loadString('assets/mock/stops.json');
     final data = json.decode(response) as List;
     setState(() {
       stops = data.map((json) => Stop.fromJson(json)).toList();
@@ -38,34 +37,28 @@ class _StopsListScreenState extends State<StopsListScreen> {
   Future<void> loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      favoriteIds =
-          prefs.getStringList('favorites')?.map(int.parse).toSet() ?? {};
+      favoriteNames = prefs.getStringList('favorites')?.toSet() ?? <String>{};
     });
   }
 
-  Future<void> toggleFavorite(int id) async {
+  Future<void> toggleFavorite(String name) async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      if (favoriteIds.contains(id)) {
-        favoriteIds.remove(id);
+      if (favoriteNames.contains(name)) {
+        favoriteNames.remove(name);
       } else {
-        favoriteIds.add(id);
+        favoriteNames.add(name);
       }
-      prefs.setStringList(
-        'favorites',
-        favoriteIds.map((e) => e.toString()).toList(),
-      );
+      prefs.setStringList('favorites', favoriteNames.toList());
     });
   }
 
   void filterStops(String query) {
     setState(() {
-      filteredStops =
-          stops
-              .where(
-                (stop) => stop.name.toLowerCase().contains(query.toLowerCase()),
-              )
-              .toList();
+      filteredStops = stops
+          .where(
+              (stop) => stop.name.toLowerCase().contains(query.toLowerCase()))
+          .toList();
     });
   }
 
@@ -80,10 +73,10 @@ class _StopsListScreenState extends State<StopsListScreen> {
             onPressed: () {
               setState(() {
                 filteredStops =
-                    stops.where((s) => favoriteIds.contains(s.id)).toList();
+                    stops.where((s) => favoriteNames.contains(s.name)).toList();
               });
             },
-          ),
+          )
         ],
       ),
       body: Column(
@@ -100,26 +93,25 @@ class _StopsListScreenState extends State<StopsListScreen> {
               itemCount: filteredStops.length,
               itemBuilder: (context, index) {
                 final stop = filteredStops[index];
-                final isFav = favoriteIds.contains(stop.id);
+                final isFav = favoriteNames.contains(stop.name);
                 return ListTile(
                   title: Text(stop.name),
-                  subtitle: Text(stop.description),
+                  subtitle: Text("ETA: ${stop.timeDiff} mins"),
                   trailing: IconButton(
                     icon: Icon(isFav ? Icons.star : Icons.star_border),
-                    onPressed: () => toggleFavorite(stop.id),
+                    onPressed: () => toggleFavorite(stop.name),
                   ),
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => StopDetailScreen(stop: stop),
-                      ),
+                          builder: (_) => StopDetailScreen(stop: stop)),
                     );
                   },
                 );
               },
             ),
-          ),
+          )
         ],
       ),
     );
